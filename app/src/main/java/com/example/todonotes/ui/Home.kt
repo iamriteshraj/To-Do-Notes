@@ -1,4 +1,4 @@
-package com.example.todogreensoft
+package com.example.todonotes.ui
 
 import android.content.Intent
 import android.os.Bundle
@@ -8,13 +8,14 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.ViewModelProvider
-import com.example.todogreensoft.adapter.ToDoAdapter
-import com.example.todogreensoft.databinding.ActivityMainBinding
-import com.example.todogreensoft.interfaces.IClickOnItem
-import com.example.todogreensoft.roomDB.ToDo
-import com.example.todogreensoft.viewModel.ToDoViewModel
+import com.example.todonotes.R
+import com.example.todonotes.adapter.ToDoAdapter
+import com.example.todonotes.databinding.ActivityMainBinding
+import com.example.todonotes.interfaces.IClickOnItem
+import com.example.todonotes.roomDB.ToDo
+import com.example.todonotes.viewModel.ToDoViewModel
 
-class MainActivity : AppCompatActivity(), IClickOnItem {
+class Home : AppCompatActivity(), IClickOnItem {
     private lateinit var binding: ActivityMainBinding
     private lateinit var viewModel: ToDoViewModel
 
@@ -30,8 +31,7 @@ class MainActivity : AppCompatActivity(), IClickOnItem {
         }
         viewModel = ViewModelProvider(this)[ToDoViewModel::class.java]
         binding.add.setOnClickListener {
-            val intent = Intent(this, AddNewToDo::class.java)
-            intent.putExtra("pastActivity", "New")
+            val intent = Intent(this, Create::class.java)
             startActivity(intent)
         }
 
@@ -40,7 +40,7 @@ class MainActivity : AppCompatActivity(), IClickOnItem {
     override fun onResume() {
         viewModel.getAllTODOList(this)
         viewModel.todoList.observe(this){
-            binding.recyclerView.adapter = ToDoAdapter(it, this@MainActivity)
+            binding.recyclerView.adapter = ToDoAdapter(it, this@Home)
             Log.d("ABCDEF",it.size.toString())
 
         }
@@ -48,14 +48,6 @@ class MainActivity : AppCompatActivity(), IClickOnItem {
     }
 
     override fun onItemClickOfToDoItem(todo: ToDo) {
-
-        val item = ToDo(todo.number, todo.title, todo.description)
-
-        val intent = Intent(this, AddNewToDo::class.java)
-        intent.putExtra("todo", item)
-        intent.putExtra("pastActivity", "Edit")
-        startActivity(intent)
-
-
+        startActivity(Intent(this, Update::class.java).putExtra("todo", todo))
     }
 }

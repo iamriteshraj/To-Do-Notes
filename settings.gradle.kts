@@ -19,6 +19,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "To Do (GreenSoft)"
+rootProject.name = "To Do - Notes"
 include(":app")
  

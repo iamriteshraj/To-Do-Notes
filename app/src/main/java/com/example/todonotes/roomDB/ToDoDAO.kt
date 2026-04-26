@@ -1,4 +1,4 @@
-package com.example.todogreensoft.roomDB
+package com.example.todonotes.roomDB
 
 import androidx.room.Dao
 import androidx.room.Delete

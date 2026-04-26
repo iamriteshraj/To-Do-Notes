@@ -1,18 +1,19 @@
-package com.example.todogreensoft.adapter
+package com.example.todonotes.adapter
 
+import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.example.todogreensoft.databinding.ToDoItemBinding
-import com.example.todogreensoft.interfaces.IClickOnItem
-import com.example.todogreensoft.roomDB.ToDo
+import com.example.todonotes.databinding.ToDoItemBinding
+import com.example.todonotes.interfaces.IClickOnItem
+import com.example.todonotes.roomDB.ToDo
 
 class ToDoAdapter(private var toDoList: ArrayList<ToDo>, private var onItemClick: IClickOnItem) :
     RecyclerView.Adapter<ToDoAdapter.ViewHolder>() {
     class ViewHolder(var binding: ToDoItemBinding) : RecyclerView.ViewHolder(binding.root)
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ToDoAdapter.ViewHolder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
 
         return ViewHolder(
             ToDoItemBinding.inflate(
@@ -25,12 +26,20 @@ class ToDoAdapter(private var toDoList: ArrayList<ToDo>, private var onItemClick
 
     }
 
-    override fun onBindViewHolder(holder: ToDoAdapter.ViewHolder, position: Int) {
+    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.binding.title.text = toDoList[position].title
         holder.binding.cardView.setOnClickListener {
             onItemClick.onItemClickOfToDoItem(toDoList[position])
         }
 
+
+        val randomColor = Color.rgb(
+            (100..255).random(),
+            (100..255).random(),
+            (100..255).random()
+        )
+
+        holder.binding.cardView.setCardBackgroundColor(randomColor)
 
         if (toDoList[position].idComplete) {
 

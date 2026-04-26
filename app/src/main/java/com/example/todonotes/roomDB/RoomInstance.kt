@@ -1,4 +1,4 @@
-package com.example.todogreensoft.roomDB
+package com.example.todonotes.roomDB
 
 import android.content.Context
 import androidx.room.Room

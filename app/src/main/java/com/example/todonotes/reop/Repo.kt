@@ -1,10 +1,9 @@
-package com.example.todogreensoft.reop
+package com.example.todonotes.reop
 
 import android.content.Context
-import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import com.example.todogreensoft.roomDB.RoomInstance
-import com.example.todogreensoft.roomDB.ToDo
+import com.example.todonotes.roomDB.RoomInstance
+import com.example.todonotes.roomDB.ToDo
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch

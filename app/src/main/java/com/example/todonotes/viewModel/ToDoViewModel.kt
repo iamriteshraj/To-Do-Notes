@@ -1,11 +1,11 @@
-package com.example.todogreensoft.viewModel
+package com.example.todonotes.viewModel
 
 import android.content.Context
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.example.todogreensoft.reop.Repo
-import com.example.todogreensoft.roomDB.ToDo
+import com.example.todonotes.reop.Repo
+import com.example.todonotes.roomDB.ToDo
 
 
 class ToDoViewModel : ViewModel() {

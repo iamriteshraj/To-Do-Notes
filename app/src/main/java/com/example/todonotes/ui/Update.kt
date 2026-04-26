@@ -1,4 +1,4 @@
-package com.example.todogreensoft
+package com.example.todonotes.ui
 
 import android.os.Bundle
 import android.view.View
@@ -7,16 +7,14 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.ViewModelProvider
-import com.example.todogreensoft.databinding.ActivityAddNewToDoBinding
-import com.example.todogreensoft.roomDB.ToDo
-import com.example.todogreensoft.viewModel.AddNewPeopleViewModel
+import com.example.todonotes.R
+import com.example.todonotes.databinding.ActivityAddNewToDoBinding
+import com.example.todonotes.roomDB.ToDo
+import com.example.todonotes.viewModel.AddNewPeopleViewModel
 
-class AddNewToDo : AppCompatActivity() {
-
-
+class Update : AppCompatActivity() {
     private lateinit var todo: ToDo
     private lateinit var viewModel: AddNewPeopleViewModel
-
 
     private lateinit var binding: ActivityAddNewToDoBinding
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -33,12 +31,11 @@ class AddNewToDo : AppCompatActivity() {
 
 
 
-        val pastActivity = intent.getStringExtra("pastActivity")
-        when (pastActivity) {
 
-            "Edit" -> {
 
-                binding.deletebtn.visibility = View.VISIBLE
+
+
+                binding.delete.visibility = View.VISIBLE
                 binding.buttonisComplete.visibility = View.VISIBLE
                 binding.materialToolbar3.title="Update Your To Do"
 
@@ -69,7 +66,7 @@ class AddNewToDo : AppCompatActivity() {
 
                 }
 
-                binding.deletebtn.setOnClickListener {
+                binding.delete.setOnClickListener {
 
                     if (todo != null) {
                         viewModel.deleteTODo(todo, this)
@@ -95,22 +92,11 @@ class AddNewToDo : AppCompatActivity() {
 
             }
 
-            "New" -> {
-                binding.materialToolbar3.title="Create a new To Do"
 
 
-                binding.save.setOnClickListener {
-                    todo =
-                        ToDo(0, binding.title.text.toString(), binding.description.text.toString())
-                    viewModel.insertNewToDo(todo,this)
-                    finish()
-
-                }
-            }
-        }
 
 
-    }
+
 
 
 }

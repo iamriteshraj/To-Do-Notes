@@ -1,4 +1,4 @@
-package com.example.todogreensoft
+package com.example.todonotes
 
 import org.junit.Test
 
