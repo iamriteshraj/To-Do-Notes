@@ -13,11 +13,11 @@ import com.example.todonotes.adapter.ToDoAdapter
 import com.example.todonotes.databinding.ActivityMainBinding
 import com.example.todonotes.interfaces.IClickOnItem
 import com.example.todonotes.roomDB.ToDo
-import com.example.todonotes.viewModel.ToDoViewModel
+import com.example.todonotes.viewModel.AddNewPeopleViewModel
 
 class Home : AppCompatActivity(), IClickOnItem {
     private lateinit var binding: ActivityMainBinding
-    private lateinit var viewModel: ToDoViewModel
+    private lateinit var viewModel: AddNewPeopleViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,7 +29,7 @@ class Home : AppCompatActivity(), IClickOnItem {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-        viewModel = ViewModelProvider(this)[ToDoViewModel::class.java]
+        viewModel = ViewModelProvider(this)[AddNewPeopleViewModel::class.java]
         binding.add.setOnClickListener {
             val intent = Intent(this, Create::class.java)
             startActivity(intent)
